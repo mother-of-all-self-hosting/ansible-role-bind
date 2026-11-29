@@ -32,7 +32,7 @@
           community.docker.docker_network:
             name: "{{ bind_container_network }}"
             state: absent
-          register: bind_network_deletion_result
+          register: bind_network_deletion_result_ansible_module
 
         - name: Ensure BIND container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -40,9 +40,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ bind_container_network }}
-          register: bind_network_deletion_result
-          changed_when: bind_container_network in bind_network_deletion_result.stdout
-          failed_when: bind_network_deletion_result.rc != 0 and 'not found' not in bind_network_deletion_result.stderr
+          register: bind_network_deletion_result_command
+          changed_when: bind_container_network in bind_network_deletion_result_command.stdout
+          failed_when: bind_network_deletion_result_command.rc != 0 and 'not found' not in bind_network_deletion_result_command.stderr
 
     - name: Ensure BIND path does not exist
       ansible.builtin.file:
