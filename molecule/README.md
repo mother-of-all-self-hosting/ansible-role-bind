@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -56,6 +56,10 @@ The scenario seeds a `molecule.test` zone containing a distinctive `A` record, c
 - a name outside every zone is `REFUSED`, since the role allows recursion to nobody by default
 
 It then asks the running `named` for its status over the RNDC control channel — through the `bin/rndc` script that the role renders — and checks that the version it reports and the client quotas it is running with are the ones the role configured.
+
+### `default-stale-container`
+
+Tests that BIND is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
