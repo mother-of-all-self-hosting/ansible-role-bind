@@ -25,6 +25,8 @@ bind_bin_path: "{{ bind_base_path }}/bin"
 # renovate: datasource=docker depName=bind packageName=docker.io/internetsystemsconsortium/bind9
 bind_version: "9.20"
 
+bind_architecture: amd64
+
 # These match the `bind` user and group in the container.
 bind_uid: 53
 bind_gid: 53

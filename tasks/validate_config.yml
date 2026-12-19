@@ -27,3 +27,10 @@
     - { name: "bind_config_options_dot_listen_on_v6_tls_name", when: "{{ bind_config_options_dot_listen_on_v6_enabled }}" }
     - { name: "bind_config_options_doh_listen_on_tls_name", when: "{{ bind_config_options_doh_listen_on_enabled }}" }
     - { name: "bind_config_options_doh_listen_on_v6_tls_name", when: "{{ bind_config_options_doh_listen_on_v6_enabled }}" }
+
+- name: Fail if BIND architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ bind_architecture }}`) which is not currently supported.
+      This BIND role also does not support self-building yet, so it's not possible to make use of it.
+  when: "bind_architecture not in ['amd64']"
