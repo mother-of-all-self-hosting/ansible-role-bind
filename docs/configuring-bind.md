@@ -266,12 +266,12 @@ bind_config_additional_configuration: |
 
 ### Managing zones
 
-You can manage zone definitions using the `bind_config_zone_*` variables.
+You can manage zone definitions using the `bind_config_zones_*` variables.
 
 Here's an example configuration you may add to your `vars.yml` file:
 
 ```yaml
-bind_config_zone_custom:
+bind_config_zones_custom:
   example.com:
     type: primary
     file: "/var/lib/bind/example.com.zone"
@@ -283,7 +283,7 @@ bind_config_zone_custom:
     type: secondary
     file: "/var/lib/bind/another-example.com.zone"
     _additional_configuration: |
-      primaries { 1.2.3.4; }
+      primaries { 1.2.3.4; };
 ```
 
 💡 BIND's data directory on the host (`/bind/data`) is mounted into the container at `/var/lib/bind`.
